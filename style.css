@@ -1,0 +1,319 @@
+:root {
+  --trello-blue: #0079bf;
+  --trello-blue-dark: #026aa7;
+  --trello-bg: #f4f5f7;
+  --trello-surface: #ebecf0;
+  --trello-card: #ffffff;
+  --trello-text: #172b4d;
+  --trello-text-subtle: #5e6c84;
+  --trello-task-bg: #e4f0f6;
+  --trello-task-border: #0079bf;
+  --trello-done-bg: #e3fcef;
+  --trello-done-accent: #61bd4f;
+  --trello-danger: #eb5a46;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--trello-bg);
+  color: var(--trello-text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background-color: var(--trello-blue);
+  color: #ffffff;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(9, 30, 66, 0.25);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls select,
+.nav-btn {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.controls select:hover,
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.controls select option {
+  color: var(--trello-text);
+  background: #ffffff;
+}
+
+.board {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.calendar-card {
+  background-color: var(--trello-surface);
+  border-radius: 8px;
+  padding: 16px;
+  width: 100%;
+  max-width: 760px;
+  box-shadow: 0 2px 6px rgba(9, 30, 66, 0.15);
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--trello-text-subtle);
+}
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day-cell {
+  background-color: var(--trello-card);
+  border-radius: 6px;
+  min-height: 84px;
+  padding: 8px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.1s, background-color 0.15s;
+  position: relative;
+}
+
+.day-cell:hover {
+  background-color: #fafbfc;
+  transform: translateY(-1px);
+}
+
+.day-cell.empty {
+  background: transparent;
+  box-shadow: none;
+  cursor: default;
+  pointer-events: none;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.day-cell.today .day-number {
+  background-color: var(--trello-blue);
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Подсветка дня с активной задачей */
+.day-cell.has-task {
+  background-color: var(--trello-task-bg);
+  border-left: 4px solid var(--trello-task-border);
+}
+
+/* День с выполненной задачей */
+.day-cell.is-done {
+  background-color: var(--trello-done-bg);
+  border-left: 4px solid var(--trello-done-accent);
+}
+
+.check-badge {
+  background-color: var(--trello-done-accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-preview {
+  font-size: 12px;
+  color: var(--trello-text);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+  margin-top: 6px;
+}
+
+.day-cell.is-done .task-preview {
+  text-decoration: line-through;
+  color: var(--trello-text-subtle);
+}
+
+/* Модальное окно */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 30, 66, 0.54);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal {
+  background-color: var(--trello-bg);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  box-shadow: 0 8px 16px -4px rgba(9, 30, 66, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h2 {
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--trello-text-subtle);
+  cursor: pointer;
+}
+
+.modal-body textarea {
+  width: 100%;
+  border: 2px solid #dfe1e6;
+  border-radius: 4px;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.modal-body textarea:focus {
+  border-color: var(--trello-blue);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--trello-done-accent);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--trello-blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--trello-blue-dark);
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--trello-danger);
+  margin-right: auto;
+}
+
+.btn-danger:hover {
+  background-color: rgba(235, 90, 70, 0.1);
+}
+
+@media (max-width: 600px) {
+  .day-cell {
+    min-height: 64px;
+    padding: 6px;
+  }
+  .task-preview {
+    display: none;
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daylik — Календарь задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">Daylik</div>
+    <div class="controls">
+      <button id="prev-month" class="nav-btn" aria-label="Предыдущий месяц">‹</button>
+      <select id="month-select" aria-label="Выбор месяца"></select>
+      <select id="year-select" aria-label="Выбор года"></select>
+      <button id="next-month" class="nav-btn" aria-label="Следующий месяц">›</button>
+    </div>
+  </header>
+
+  <main class="board">
+    <div class="calendar-card">
+      <div class="weekdays">
+        <div>Пн</div>
+        <div>Вт</div>
+        <div>Ср</div>
+        <div>Чт</div>
+        <div>Пт</div>
+        <div>Сб</div>
+        <div>Вс</div>
+      </div>
+      <div id="calendar-grid" class="days-grid"></div>
+    </div>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-date-title">Дата</h2>
+        <button id="close-modal" class="close-btn" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="task-input" rows="4" placeholder="Опишите задачу или заметку..."></textarea>
+        <label class="checkbox-row">
+          <input type="checkbox" id="task-done">
+          <span>Задача выполнена</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button id="delete-task" class="btn btn-danger">Удалить</button>
+        <button id="save-task" class="btn btn-primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
